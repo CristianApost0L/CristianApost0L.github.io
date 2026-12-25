@@ -1,0 +1,1 @@
+window.__plyFold||(window.__plyFold=!0,document.addEventListener(`click`,e=>{let t=e.target.closest?.(`[data-ply-fold]`),n=t?.closest(`.ply-authors`);if(!n)return;let r=!n.toggleAttribute(`data-folded`);t.setAttribute(`aria-expanded`,String(r));let i=r?t.dataset.less:t.dataset.more;i&&(t.textContent=i)}));
