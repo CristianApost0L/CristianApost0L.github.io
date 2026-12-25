@@ -14,6 +14,7 @@ export const site = {
   email: "cri07.apo@gmail.com",
   github: "https://github.com/CristianApost0L",
   linkedin: "https://www.linkedin.com/in/cristian-apostol-589423383/",
+  orcid: "https://orcid.org/0009-0005-6008-8846",
   /**
    * Profiles elsewhere. The more of them that point back to this site, the easier it is for a
    * search engine to tell that they are one person. Add LinkedIn, ORCID and Google Scholar here
@@ -22,7 +23,9 @@ export const site = {
   sameAs: [
     "https://github.com/CristianApost0L",
     "https://www.linkedin.com/in/cristian-apostol-589423383/",
+    "https://orcid.org/0009-0005-6008-8846",
     "https://www.instagram.com/cristian_aposto7/",
+    // Google Scholar: add "https://scholar.google.com/citations?user=<id>" once the profile exists.
   ],
   /**
    * Google Search Console: choose "HTML tag" as the verification method and paste only the
