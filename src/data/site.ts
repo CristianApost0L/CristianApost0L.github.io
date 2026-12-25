@@ -13,6 +13,7 @@ export const site = {
   affiliation: "Sapienza University of Rome",
   email: "cri07.apo@gmail.com",
   github: "https://github.com/CristianApost0L",
+  linkedin: "https://www.linkedin.com/in/cristian-apostol-589423383/",
   /**
    * Profiles elsewhere. The more of them that point back to this site, the easier it is for a
    * search engine to tell that they are one person. Add LinkedIn, ORCID and Google Scholar here
@@ -20,6 +21,7 @@ export const site = {
    */
   sameAs: [
     "https://github.com/CristianApost0L",
+    "https://www.linkedin.com/in/cristian-apostol-589423383/",
     "https://www.instagram.com/cristian_aposto7/",
   ],
   /**
