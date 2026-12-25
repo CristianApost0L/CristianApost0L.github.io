@@ -1,6 +1,20 @@
 {
+  "name": "cristianapost0l-github-io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@dario-loi/polytope": "^0.9.11",
+    "astro": "^7.5.3"
+  },
   "devDependencies": {
-    "@shopify/prettier-plugin-liquid": "1.4.0",
-    "prettier": "^3.1.1"
+    "@astrojs/sitemap": "^3.7.8"
   }
 }

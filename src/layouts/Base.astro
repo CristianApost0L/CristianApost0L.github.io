@@ -1,0 +1,86 @@
+---
+// Frame for every page: the head tags for search engines and link previews (Polytope's <Seo>),
+// the top bar, and the footer.
+import "@dario-loi/polytope/css";
+import { Seo, TopBar, ThemeToggle, SiteFooter, BackToTop } from "@dario-loi/polytope/astro";
+import type { Citation, SeoImage } from "@dario-loi/polytope/astro/Seo.astro";
+import { site, nav } from "../data/site";
+
+interface Props {
+  /** The page's name; the tab shows "{title} | Cristian Apostol". */
+  title?: string;
+  description?: string;
+  image?: SeoImage;
+  imageAlt?: string;
+  type?: "website" | "article" | "profile";
+  /** Writes the schema.org Person record for the site's owner (home page and CV). */
+  person?: boolean;
+  citation?: Citation;
+  breadcrumbs?: { name: string; href: string }[];
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+  /** The language of the page's main content, such as "it_IT" for the thesis. */
+  locale?: string;
+}
+const { title, description = site.description, image, imageAlt, type, person = false, citation, breadcrumbs, schema, noindex = false, locale = site.locale } = Astro.props;
+const headTitle = title ? `${title} | ${site.name}` : `${site.name} | Computer Science, Machine Learning, Cybersecurity`;
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+const links = nav.map((l) => ({ ...l, current: l.href === "/" ? path === "/" : path.startsWith(l.href) }));
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Seo
+      title={headTitle}
+      description={description}
+      image={image ?? site.profile}
+      imageAlt={imageAlt ?? (image ? undefined : `Portrait of ${site.name}`)}
+      type={type}
+      siteName={site.name}
+      locale={locale}
+      noindex={noindex}
+      citation={citation}
+      breadcrumbs={breadcrumbs}
+      schema={schema}
+      sitemap="/sitemap-index.xml"
+      icons={{ svg: "/favicon.svg" }}
+      person={person ? {
+        name: site.name,
+        url: "/",
+        jobTitle: site.jobTitle,
+        affiliation: site.affiliation,
+        sameAs: site.sameAs,
+        image: site.profile.src,
+      } : undefined}
+    />
+    {site.googleVerification && <meta name="google-site-verification" content={site.googleVerification} />}
+    {site.bingVerification && <meta name="msvalidate.01" content={site.bingVerification} />}
+    <slot name="head" />
+    <script is:inline data-cfasync="false">try{var t=localStorage.getItem("ply-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  </head>
+  <body>
+    <a class="ply-skip" href="#main">Skip to content</a>
+    <TopBar brand={site.name} brandHref="/" links={links} navLabel="Sections">
+      <ThemeToggle />
+    </TopBar>
+    <main id="main"><slot /></main>
+    <BackToTop />
+    <SiteFooter name={site.name} lede={`${site.jobTitle}, ${site.affiliation}.`} top="Back to top" linksLabel="Contact and profiles">
+      <Fragment slot="links">
+        <ul class="ply-site-footer__links ply-small" role="list">
+          <li><a class="ply-target" href={`mailto:${site.email}`}>Email</a></li>
+          <li><a class="ply-target" href={site.github} rel="me">GitHub</a></li>
+        </ul>
+        <ul class="ply-site-footer__links ply-small" role="list">
+          <li><a class="ply-target" href="/pdf/cristian-apostol-cv.pdf">CV (PDF)</a></li>
+          <li><a class="ply-target" href="/sitemap-index.xml">Sitemap</a></li>
+        </ul>
+      </Fragment>
+      <Fragment slot="colophon">&copy; {year} {site.name}. Built with <a href="https://astro.build/">Astro</a> and <a href="https://github.com/dario-loi/polytope">Polytope</a>.</Fragment>
+    </SiteFooter>
+  </body>
+</html>
+<script>import "@dario-loi/polytope/js/all.js";</script>

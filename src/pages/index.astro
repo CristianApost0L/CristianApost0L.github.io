@@ -1,0 +1,67 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import { Mast, Complex, Button, Icon, PubList, Card, CardGrid, seedOf } from "@dario-loi/polytope/astro";
+import { site } from "../data/site";
+import { thesis, projects } from "../data/content";
+
+const pubs = [{
+  year: 2024,
+  title: thesis.title,
+  href: `/publications/${thesis.slug}/`,
+  authors: thesis.authors,
+  venue: `${thesis.degree}, ${thesis.institution}`,
+  links: [{ label: "PDF", href: thesis.pdf }, { label: "Code", href: thesis.code }, { label: "Page", href: `/publications/${thesis.slug}/` }],
+}];
+const featured = projects.filter((p) => p.status === "Completed").slice(0, 3);
+---
+<Base person type="profile">
+  <Mast title={site.name} lede="Master's student in Computer Science at Sapienza University of Rome. I work on machine learning and cybersecurity, from models that detect SQL injection to the systems they protect.">
+    <div slot="after" class="ply-cluster" style="margin-top: var(--ply-space-5)">
+      <Button href="/publications/">Publications</Button>
+      <Button href="/cv/" variant="secondary">CV</Button>
+      <Button href={`mailto:${site.email}`} variant="ghost"><Icon name="mail" />Email</Button>
+      <Button href={site.github} variant="ghost" rel="me"><Icon name="code" />GitHub</Button>
+    </div>
+    <figure class="ply-exhibit" slot="exhibit">
+      <Complex seed={seedOf(site.name)} label="A random complex" />
+      <figcaption><b>A random complex.</b> Points join when they are closer than the radius, and three joined points fill a triangle. Drag the radius to grow it.</figcaption>
+    </figure>
+  </Mast>
+  <hr class="ply-rule" />
+  <div class="ply-container">
+    <section class="hp-intro" aria-labelledby="about">
+      <div class="ply-prose">
+        <h2 id="about">About</h2>
+        <p>I hold a Bachelor's degree in Engineering in Computer Science and am now pursuing a Master's degree in Computer Science at Sapienza University of Rome. From September to December 2026 I worked on my master's thesis as a visiting student at the Institute for Intelligent Networked Systems (INSI) of Northeastern University in Boston. I write C and C++, Java, Python, SQL, JavaScript and Ruby, and I like building software that is efficient and holds up as it grows.</p>
+        <p>My current interests are machine learning and cybersecurity. I am drawn to deep learning, algorithms and cryptography, and to the links between technology, reasoning and engineering. Outside computing I find ideas in cinema, music and science.</p>
+      </div>
+      <Image class="hp-photo" src={site.profile} alt={`Portrait of ${site.name}`} widths={[240, 480]} sizes="(min-width: 48rem) 15rem, 60vw" loading="eager" />
+    </section>
+
+    <section class="hp-section" aria-labelledby="publications">
+      <h2 id="publications" class="hp-h">Publications</h2>
+      <PubList pubs={pubs} me={site.name} label={false} />
+    </section>
+
+    <section class="hp-section" aria-labelledby="projects">
+      <h2 id="projects" class="hp-h">Projects</h2>
+      <CardGrid>
+        {featured.map((p) => (
+          <Card href={`/projects/#${p.id}`} title={p.title} level={3} summary={p.summary} tags={p.tags} links={p.links}>
+            {p.image && <Image slot="figure" src={p.image} alt={p.imageAlt ?? ""} widths={[320, 640]} sizes="(min-width: 64rem) 20rem, 90vw" />}
+          </Card>
+        ))}
+      </CardGrid>
+      <p class="hp-more"><a href="/projects/">All projects</a></p>
+    </section>
+  </div>
+</Base>
+<style>
+  .hp-intro { display: grid; gap: var(--ply-space-6); padding-block: var(--ply-space-6) 0; align-items: start; }
+  @media (min-width: 48rem) { .hp-intro { grid-template-columns: minmax(0, 1fr) 15rem; } }
+  .hp-photo { width: 100%; max-width: 15rem; height: auto; border: var(--ply-border-rule) solid var(--ply-color-rule-strong); }
+  .hp-section { margin-top: var(--ply-space-8); }
+  .hp-h { margin-bottom: var(--ply-space-5); }
+  .hp-more { margin-top: var(--ply-space-5); }
+</style>

@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro";
+import { Mast, Lost, ComplexStatic } from "@dario-loi/polytope/astro";
+---
+<Base title="Page not found" noindex>
+  <Mast title="Page not found" lede="This page does not exist, though these ones do." compact rule />
+  <div class="ply-container">
+    <Lost ways={[
+      { href: "/", label: "About", note: "Who I am and what I work on." },
+      { href: "/publications/", label: "Publications", note: "My thesis, with the PDF and BibTeX." },
+      { href: "/projects/", label: "Projects", note: "Things I have built, with their code." },
+      { href: "/cv/", label: "CV", note: "Education, work, skills, and the PDF." },
+    ]}>
+      <ComplexStatic slot="exhibit" seed={404} radius={0.12} label="A complex of unconnected points" />
+    </Lost>
+  </div>
+</Base>
