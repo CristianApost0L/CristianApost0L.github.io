@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+import { Atlas, AtlasStop, MastTitle, Button, Icon } from "@dario-loi/polytope/astro";
+import { site } from "../data/site";
+import { stops, skills, spoken } from "../data/content";
+---
+<Base title="CV" description={`Curriculum vitae of ${site.name}: education at Sapienza University of Rome, master's thesis research at INSI, Northeastern University, Boston, work experience, skills and languages.`} person breadcrumbs={[{ name: site.name, href: "/" }, { name: "CV", href: "/cv/" }]}>
+  <div class="ply-container cv-atlas">
+    <Atlas label={`Where ${site.name} has studied and worked`}>
+      <Fragment slot="head">
+        <MastTitle title="Curriculum vitae" />
+        <p class="ply-mast__lede">{site.name}, {site.jobTitle.toLowerCase()} at {site.affiliation}. Where I have studied and worked, newest first; the globe follows as you read.</p>
+        <div class="ply-cluster" style="margin-top: var(--ply-space-5)">
+          <Button href="/pdf/cristian-apostol-cv.pdf" data-astro-prefetch="false"><Icon name="download" />Full CV as PDF</Button>
+          <Button href={`mailto:${site.email}`} variant="ghost"><Icon name="mail" />Email</Button>
+        </div>
+      </Fragment>
+      {stops.map((s) => (
+        <AtlasStop level={2} title={s.title} org={s.org} kind={s.kind} place={s.place} lat={s.lat} lon={s.lon} from={s.from} to={s.to} when={s.when}>
+          <p>{s.text}</p>
+        </AtlasStop>
+      ))}
+    </Atlas>
+  </div>
+  <div class="ply-container cv-rest">
+    <section aria-labelledby="cv-skills">
+      <h2 id="cv-skills">Skills</h2>
+      <dl class="ply-wall">
+        {skills.map((g) => (
+          <div class="ply-wall__row">
+            <dt class="ply-wall__name">{g.name}</dt>
+            <dd class="ply-wall__body"><ul class="ply-chips">{g.items.map((i) => <li>{i}</li>)}</ul></dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+    <section aria-labelledby="cv-languages">
+      <h2 id="cv-languages">Languages</h2>
+      <ul class="ply-ledger">
+        {spoken.map((l) => <li><span class="ply-ledger__text">{l.name}</span><span class="ply-ledger__when">{l.level}</span></li>)}
+      </ul>
+    </section>
+  </div>
+</Base>
+<style>
+  .cv-atlas { padding-block-start: var(--ply-space-6); }
+  .cv-rest { display: grid; gap: var(--ply-space-7); padding-block: var(--ply-space-7) 0; }
+  .cv-rest h2 { margin-bottom: var(--ply-space-4); }
+</style>
