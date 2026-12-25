@@ -1,0 +1,68 @@
+---
+// The thesis page. Google Scholar indexes a work by the citation_ tags in its head, which <Seo>
+// writes from `citation`; the abstract and the author must also be on the page, as they are here.
+import Base from "../../layouts/Base.astro";
+import { Article, PaperHeader, Abstract, BibTeX } from "@dario-loi/polytope/astro";
+import sapienza from "../../assets/sapienza.png";
+import { site } from "../../data/site";
+import { thesis } from "../../data/content";
+
+const url = new URL(`/publications/${thesis.slug}/`, Astro.site).href;
+const home = new URL("/", Astro.site).href;
+const citation = {
+  title: thesis.title,
+  authors: thesis.authors.map((name) => ({ name, institutions: [thesis.institution] })),
+  date: thesis.date,
+  pdf: thesis.pdf,
+  abstract: thesis.abstract,
+  keywords: thesis.keywords,
+};
+// Merged by @id into the record <Seo> writes: the work is a thesis, and its author is the
+// same Person the home page describes.
+const schema = {
+  "@id": `${url}#article`,
+  "@type": "Thesis",
+  inSupportOfDegree: "Bachelor's degree in Engineering in Computer Science",
+  sourceOrganization: { "@type": "CollegeOrUniversity", name: thesis.institution },
+  numberOfPages: thesis.pages,
+  author: [{ "@type": "Person", "@id": `${home}#person`, name: site.name, url: home }],
+};
+---
+<Base
+  title={`${thesis.title} (Bachelor's thesis)`}
+  description={`Bachelor's thesis by ${site.name}, ${thesis.institution}, ${thesis.date}: SQL injection in web applications and machine learning models that detect it.`}
+  type="article"
+  locale="it_IT"
+  citation={citation}
+  schema={schema}
+  image={sapienza}
+  imageAlt="Sapienza University of Rome logo"
+  breadcrumbs={[{ name: site.name, href: "/" }, { name: "Publications", href: "/publications/" }, { name: "Bachelor's thesis", href: `/publications/${thesis.slug}/` }]}
+>
+  <meta slot="head" name="citation_dissertation_institution" content={thesis.institution} />
+  <Article>
+    <PaperHeader
+      slot="header"
+      venue={`${thesis.degree}, ${thesis.institution}, ${thesis.date}`}
+      title={thesis.title}
+      authors={thesis.authors.map((name) => ({ name, affiliations: [1] }))}
+      affiliations={[thesis.institution]}
+      me={site.name}
+      split={false}
+      links={[
+        { label: "PDF", href: thesis.pdf, icon: "paper" },
+        { label: "Code", href: thesis.code, icon: "code" },
+        { label: "BibTeX", href: "#cite", icon: "quote" },
+      ]}
+    />
+    <Abstract>
+      <p lang="it">{thesis.abstract}</p>
+    </Abstract>
+
+    <h2>In English</h2>
+    <p><em>{thesis.titleEn}.</em> The thesis introduces database management systems and SQL, then shows how SQL injection works on a deliberately vulnerable web application. It collects practical defences and secure design practices, and builds machine learning models that recognise injection attempts in the queries an application receives. The application and the detector are on <a href={thesis.code}>GitHub</a>.</p>
+
+    <h2 id="cite">Cite</h2>
+    <BibTeX entry={thesis.bibtex} />
+  </Article>
+</Base>

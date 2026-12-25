@@ -1,0 +1,21 @@
+---
+import Base from "../../layouts/Base.astro";
+import { Mast, PubList } from "@dario-loi/polytope/astro";
+import { site } from "../../data/site";
+import { thesis } from "../../data/content";
+
+const pubs = [{
+  year: 2024,
+  title: thesis.title,
+  href: `/publications/${thesis.slug}/`,
+  authors: thesis.authors,
+  venue: `${thesis.degree}, ${thesis.institution}`,
+  links: [{ label: "PDF", href: thesis.pdf }, { label: "Code", href: thesis.code }, { label: "Page", href: `/publications/${thesis.slug}/` }],
+}];
+---
+<Base title="Publications" description={`Publications and theses by ${site.name}: machine learning for detecting and preventing SQL injection attacks.`} breadcrumbs={[{ name: site.name, href: "/" }, { name: "Publications", href: "/publications/" }]}>
+  <Mast title="Publications" lede="Theses and papers, newest first." compact rule />
+  <div class="ply-container">
+    <PubList pubs={pubs} me={site.name} label="Publications" />
+  </div>
+</Base>
