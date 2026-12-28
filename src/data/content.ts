@@ -236,7 +236,7 @@ export const awards = [
     title: "1st place, FDS Pokémon Battles Prediction 2025",
     org: "Kaggle competition, Foundations of Data Science, Sapienza",
     year: "2025",
-    text: "Ranked first in the course's Kaggle competition, using data science and machine learning techniques to predict the winner of Pokémon battles.",
+    text: "Ranked first with my team in the course's Kaggle competition, using data science and machine learning techniques to predict the winner of Pokémon battles.",
     href: "https://www.kaggle.com/competitions/fds-pokemon-battles-prediction-2025",
   },
 ];
