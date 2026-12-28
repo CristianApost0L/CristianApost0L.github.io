@@ -2,6 +2,7 @@
 // Frame for every page: the head tags for search engines and link previews (Polytope's <Seo>),
 // the top bar, and the footer.
 import "@dario-loi/polytope/css";
+import "../styles/site.css";
 import { Seo, TopBar, ThemeToggle, SiteFooter, BackToTop } from "@dario-loi/polytope/astro";
 import type { Citation, SeoImage } from "@dario-loi/polytope/astro/Seo.astro";
 import { site, nav } from "../data/site";
@@ -78,10 +79,9 @@ const year = new Date().getFullYear();
         </ul>
         <ul class="ply-site-footer__links ply-small" role="list">
           <li><a class="ply-target" href="/pdf/cristian-apostol-cv.pdf">CV (PDF)</a></li>
-          <li><a class="ply-target" href="/sitemap-index.xml">Sitemap</a></li>
         </ul>
       </Fragment>
-      <Fragment slot="colophon">&copy; {year} {site.name}. Built with <a href="https://astro.build/">Astro</a> and <a href="https://github.com/dario-loi/polytope">Polytope</a>.</Fragment>
+      <Fragment slot="colophon">{`© ${year} ${site.name}.`} Built with <a href="https://astro.build/">Astro</a> and <a href="https://github.com/dario-loi/polytope">Polytope</a>.</Fragment>
     </SiteFooter>
   </body>
 </html>

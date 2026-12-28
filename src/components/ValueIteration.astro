@@ -1,0 +1,148 @@
+---
+// Value iteration on a cliff-walk gridworld, with a slider for the discount factor gamma.
+// Drawn whole at build time from the same solver the browser runs, so it reads without
+// JavaScript; with it, the slider re-solves the grid and the values spread out from the goal
+// one sweep at a time. Reduced motion shows the converged values at once.
+import { MAP, W, H, START, solve, arrow, isTerminal, shade as shadeOf } from "../lib/gridworld";
+
+interface Props { gamma?: number; id?: string; label?: string }
+const { gamma = 0.95, id = "vi", label = "Value iteration on a gridworld" } = Astro.props;
+
+const sol = solve(gamma);
+const v = sol.sweeps[sol.sweeps.length - 1];
+const vmax = Math.max(...v);
+const shade = (x: number) => shadeOf(x, vmax);
+const cells = MAP.join("").split("").map((c, i) => ({ c, i, x: i % W, y: Math.floor(i / W) }));
+const head = (i: number, d: number) => {
+  const a = arrow(i, d);
+  const dx = a.x2 - a.x1, dy = a.y2 - a.y1, len = Math.hypot(dx, dy) || 1;
+  const ux = dx / len, uy = dy / len, s = 0.14;
+  return `M${a.x1.toFixed(3)} ${a.y1.toFixed(3)}L${a.x2.toFixed(3)} ${a.y2.toFixed(3)}M${(a.x2 - ux * s - uy * s).toFixed(3)} ${(a.y2 - uy * s + ux * s).toFixed(3)}L${a.x2.toFixed(3)} ${a.y2.toFixed(3)}L${(a.x2 - ux * s + uy * s).toFixed(3)} ${(a.y2 - uy * s - ux * s).toFixed(3)}`;
+};
+const pts = (route: number[]) => route.map((i) => `${(i % W) + 0.5},${Math.floor(i / W) + 0.5}`).join(" ");
+const steps = sol.route.length - 1;
+const risky = steps < 13;
+---
+<div class="vi-wrap">
+  <cv-value-iteration class="vi" id={id} data-gamma={gamma} role="img" aria-label={`${label}: with discount ${gamma.toFixed(2)} the greedy route from the start takes ${steps} steps, ${risky ? "along the pits" : "round the wall, away from the pits"}.`}>
+    <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+      <g class="vi-cells">
+        {cells.map(({ c, i, x, y }) =>
+          c === "#" ? <rect class="vi-wall" x={x} y={y} width="1" height="1" />
+          : c === "X" ? <rect class="vi-pit" x={x + 0.06} y={y + 0.06} width="0.88" height="0.88" />
+          : c === "G" ? <rect class="vi-goal" x={x + 0.06} y={y + 0.06} width="0.88" height="0.88" />
+          : <rect class="vi-cell" data-i={i} x={x + 0.06} y={y + 0.06} width="0.88" height="0.88" fill-opacity={shade(v[i]).toFixed(3)} />)}
+      </g>
+      <g class="vi-arrows">
+        {cells.filter(({ c, i }) => c !== "#" && !isTerminal(c as any) && sol.policy[i] >= 0).map(({ i }) => <path data-i={i} d={head(i, sol.policy[i])} />)}
+      </g>
+      <polyline class="vi-route" points={pts(sol.route)} />
+      <circle class="vi-start" cx={(START % W) + 0.5} cy={Math.floor(START / W) + 0.5} r="0.22" />
+      <text class="vi-mark" x={W - 0.5} y={H - 1.5 + 0.17}>+1</text>
+    </svg>
+  </cv-value-iteration>
+  <div class="ply-complex-controls vi-controls">
+    <div class="ply-control" data-ply-slider data-format="fixed2">
+      <label class="ply-control__label" for={`${id}-g`}>Discount γ</label>
+      <div class="ply-range">
+        <input class="ply-slider" type="range" id={`${id}-g`} min="0.70" max="0.99" step="0.01" value={gamma.toFixed(2)} data-vi-gamma={id} />
+        <output for={`${id}-g`} data-vi-out>{gamma.toFixed(2)}</output>
+      </div>
+    </div>
+    <p class="ply-complex-counts">
+      <span><b data-vi-sweeps>{sol.sweeps.length - 1}</b> sweeps</span>
+      <span>route <b data-vi-steps>{steps}</b> steps</span>
+      <span data-vi-way>{risky ? "along the pits" : "the safe way round"}</span>
+    </p>
+  </div>
+</div>
+
+<script>
+  import { W, solve, arrow, shade as shadeOf } from "../lib/gridworld";
+
+  const head = (i: number, d: number) => {
+    const a = arrow(i, d);
+    const dx = a.x2 - a.x1, dy = a.y2 - a.y1, len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len, uy = dy / len, s = 0.14;
+    return `M${a.x1} ${a.y1}L${a.x2} ${a.y2}M${a.x2 - ux * s - uy * s} ${a.y2 - uy * s + ux * s}L${a.x2} ${a.y2}L${a.x2 - ux * s + uy * s} ${a.y2 - uy * s - ux * s}`;
+  };
+
+  class ValueIteration extends HTMLElement {
+    private raf = 0;
+    private played = false;
+
+    connectedCallback() {
+      const input = document.querySelector<HTMLInputElement>(`[data-vi-gamma="${this.id}"]`);
+      const wrap = this.closest(".vi-wrap");
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      input?.addEventListener("input", () => this.render(Number(input.value), !still, wrap));
+      // First time the exhibit is on screen, replay the sweeps: values spread out from the goal.
+      if (!still && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          if (entries.some((e) => e.isIntersecting) && !this.played) {
+            this.played = true;
+            io.disconnect();
+            this.render(Number(input?.value ?? this.dataset.gamma), true, wrap);
+          }
+        }, { threshold: 0.4 });
+        io.observe(this);
+      }
+    }
+
+    render(gamma: number, animate: boolean, wrap: Element | null) {
+      cancelAnimationFrame(this.raf);
+      const sol = solve(gamma);
+      const last = sol.sweeps[sol.sweeps.length - 1];
+      const vmax = Math.max(...last) || 1;
+      const shade = (x: number) => shadeOf(x, vmax);
+      const cells = [...this.querySelectorAll<SVGRectElement>(".vi-cell")];
+      const paint = (v: Float64Array) => { for (const r of cells) r.setAttribute("fill-opacity", shade(v[Number(r.dataset.i)]).toFixed(3)); };
+      const finish = () => {
+        paint(last);
+        for (const p of this.querySelectorAll<SVGPathElement>(".vi-arrows path")) {
+          const i = Number(p.dataset.i);
+          if (sol.policy[i] >= 0) p.setAttribute("d", head(i, sol.policy[i]));
+        }
+        this.querySelector(".vi-route")?.setAttribute("points", sol.route.map((i) => `${(i % W) + 0.5},${Math.floor(i / W) + 0.5}`).join(" "));
+        this.classList.remove("is-sweeping");
+        const steps = sol.route.length - 1;
+        const risky = steps < 13;
+        if (wrap) {
+          wrap.querySelector("[data-vi-out]")!.textContent = gamma.toFixed(2);
+          wrap.querySelector("[data-vi-sweeps]")!.textContent = String(sol.sweeps.length - 1);
+          wrap.querySelector("[data-vi-steps]")!.textContent = String(steps);
+          wrap.querySelector("[data-vi-way]")!.textContent = risky ? "along the pits" : "the safe way round";
+        }
+        this.setAttribute("aria-label", `Value iteration on a gridworld: with discount ${gamma.toFixed(2)} the greedy route from the start takes ${steps} steps, ${risky ? "along the pits" : "round the wall, away from the pits"}.`);
+      };
+      if (!animate) return finish();
+      // Play the sweeps in about a second, whatever their number.
+      this.classList.add("is-sweeping");
+      const total = sol.sweeps.length - 1;
+      const t0 = performance.now(), dur = 1100;
+      const tick = (t: number) => {
+        const k = Math.min(total, Math.round(((t - t0) / dur) * total));
+        paint(sol.sweeps[k]);
+        if (k < total) this.raf = requestAnimationFrame(tick);
+        else finish();
+      };
+      this.raf = requestAnimationFrame(tick);
+    }
+  }
+  if (!customElements.get("cv-value-iteration")) customElements.define("cv-value-iteration", ValueIteration);
+</script>
+
+<style>
+  .vi { display: block; background: var(--ply-color-panel); aspect-ratio: 100 / 56; width: 100%; padding: 4% 5%; }
+  .vi svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .vi-cell { fill: var(--ply-color-note); transition: fill-opacity 120ms linear; }
+  .vi-wall { fill: var(--ply-color-panel-rule); }
+  .vi-pit { fill: var(--ply-color-accent); fill-opacity: 0.32; stroke: var(--ply-color-accent); stroke-width: 0.04; }
+  .vi-goal { fill: var(--ply-color-note); }
+  .vi-mark { font-family: var(--ply-font-display); font-size: 0.5px; fill: var(--ply-ink-950, #111); text-anchor: middle; }
+  .vi-arrows path { fill: none; stroke: var(--ply-color-panel-text); stroke-opacity: 0.75; stroke-width: 0.06; stroke-linecap: round; stroke-linejoin: round; transition: opacity 200ms; }
+  .vi-route { fill: none; stroke: var(--ply-color-accent); stroke-width: 0.12; stroke-linecap: round; stroke-linejoin: round; transition: opacity 200ms; }
+  .vi-start { fill: var(--ply-color-panel-text); }
+  .vi.is-sweeping .vi-arrows path, .vi.is-sweeping .vi-route { opacity: 0.15; }
+  @media (prefers-reduced-motion: reduce) { .vi-cell, .vi-arrows path, .vi-route { transition: none; } }
+</style>

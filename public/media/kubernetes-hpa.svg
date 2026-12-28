@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 448" width="800" height="448" role="img" aria-labelledby="t">
+  <title id="t">JMeter load reaching a Kubernetes cluster on AWS EC2, where the Horizontal Pod Autoscaler adds Flask pods as CPU and memory rise</title>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#F4F1EA"/>
+    </marker>
+    <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#E0462B"/>
+    </marker>
+  </defs>
+  <g font-family="'Libre Franklin', 'Segoe UI', Arial, sans-serif" fill="#F4F1EA">
+
+    <!-- Load generator -->
+    <text x="28" y="112" font-size="17" font-weight="700">JMeter</text>
+    <text x="28" y="132" font-size="12" fill="#B8B4AA">load tests</text>
+    <g stroke="#F4F1EA" stroke-width="2.2" marker-end="url(#ah)">
+      <line x1="30" y1="170" x2="160" y2="200"/>
+      <line x1="44" y1="205" x2="160" y2="212"/>
+      <line x1="30" y1="240" x2="160" y2="224"/>
+      <line x1="44" y1="275" x2="160" y2="236"/>
+    </g>
+    <g font-size="11" fill="#B8B4AA">
+      <text x="28" y="318">load · stress</text>
+      <text x="28" y="334">endurance · spike</text>
+    </g>
+
+    <!-- Service -->
+    <rect x="166" y="180" width="76" height="76" fill="none" stroke="#F4F1EA" stroke-width="2.2"/>
+    <text x="204" y="214" font-size="13" font-weight="700" text-anchor="middle">Service</text>
+    <text x="204" y="232" font-size="11" fill="#B8B4AA" text-anchor="middle">balancer</text>
+    <line x1="242" y1="218" x2="278" y2="236" stroke="#F4F1EA" stroke-width="2.2" marker-end="url(#ah)"/>
+
+    <!-- Cluster -->
+    <rect x="262" y="36" width="516" height="376" fill="none" stroke="#F4F1EA" stroke-width="3"/>
+    <text x="280" y="64" font-size="15" font-weight="700">Kubernetes cluster on AWS EC2</text>
+
+    <!-- Control plane with the HPA -->
+    <rect x="280" y="80" width="480" height="62" fill="none" stroke="#8A877F" stroke-width="1.6"/>
+    <text x="296" y="108" font-size="13" font-weight="700">Control plane</text>
+    <text x="296" y="126" font-size="11" fill="#B8B4AA">metrics server</text>
+    <rect x="566" y="94" width="180" height="34" rx="17" fill="#E0462B"/>
+    <text x="656" y="116" font-size="13" font-weight="700" text-anchor="middle" fill="#FFFFFF">HPA · CPU + memory</text>
+    <path d="M656 128 V156 H685 V170" fill="none" stroke="#E0462B" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ahr)"/>
+
+    <!-- Worker nodes -->
+    <g stroke="#8A877F" stroke-width="1.6" fill="none">
+      <rect x="280" y="172" width="150" height="112"/>
+      <rect x="445" y="172" width="150" height="112"/>
+      <rect x="610" y="172" width="150" height="112"/>
+    </g>
+    <g font-size="11" fill="#B8B4AA">
+      <text x="292" y="192">worker 1</text>
+      <text x="457" y="192">worker 2</text>
+      <text x="622" y="192">worker 3</text>
+    </g>
+    <!-- Running pods -->
+    <g fill="#E3A82B">
+      <rect x="294" y="208" width="34" height="34"/><rect x="338" y="208" width="34" height="34"/><rect x="382" y="208" width="34" height="34"/>      <rect x="459" y="208" width="34" height="34"/><rect x="503" y="208" width="34" height="34"/><rect x="547" y="208" width="34" height="34"/>
+      <rect x="624" y="208" width="34" height="34"/>
+    </g>
+    <!-- Replicas the autoscaler is adding -->
+    <g fill="none" stroke="#E3A82B" stroke-width="2" stroke-dasharray="5 4">
+      <rect x="668" y="208" width="34" height="34"/><rect x="712" y="208" width="34" height="34"/>
+    </g>
+    <g font-size="20" font-weight="700" fill="#E3A82B" text-anchor="middle">
+      <text x="685" y="232">+</text><text x="729" y="232">+</text>
+    </g>
+    <!-- Legend -->
+    <g font-size="11" fill="#B8B4AA">
+      <rect x="294" y="256" width="12" height="12" fill="#E3A82B"/>
+      <text x="312" y="266">Flask pod</text>
+      <rect x="459" y="256" width="12" height="12" fill="none" stroke="#E3A82B" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <text x="477" y="266">new replica</text>
+    </g>
+
+    <!-- CPU and replicas over a spike test -->
+    <g transform="translate(280 304)">
+      <line x1="0" y1="92" x2="480" y2="92" stroke="#8A877F" stroke-width="1.4"/>
+      <line x1="0" y1="0" x2="0" y2="92" stroke="#8A877F" stroke-width="1.4"/>
+      <line x1="0" y1="34" x2="480" y2="34" stroke="#8A877F" stroke-width="1" stroke-dasharray="3 4"/>
+      <text x="470" y="28" font-size="10" fill="#B8B4AA" text-anchor="end">HPA target</text>
+      <polyline fill="none" stroke="#E3A82B" stroke-width="2.6" stroke-linejoin="round"
+        points="0,78 40,76 80,72 110,40 130,14 160,10 190,22 220,36 260,42 300,40 340,44 380,60 420,74 480,78"/>
+      <polyline fill="none" stroke="#E0462B" stroke-width="2.6" stroke-linejoin="round"
+        points="0,84 120,84 120,70 160,70 160,52 200,52 200,40 360,40 360,58 420,58 420,72 480,72"/>
+      <text x="8" y="12" font-size="11" font-weight="700" fill="#E3A82B">CPU</text>
+      <text x="48" y="12" font-size="11" font-weight="700" fill="#E0462B">replicas</text>
+    </g>
+  </g>
+</svg>

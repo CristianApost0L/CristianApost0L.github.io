@@ -1,0 +1,26 @@
+---
+// A project as a Polytope Card: its still picture (processed by Astro) or its animation (an
+// animated WebP from public/, served as is), its course and year, and who worked on it.
+import { Image } from "astro:assets";
+import { Card } from "@dario-loi/polytope/astro";
+import type { Project } from "../data/content";
+
+interface Props { project: Project; href?: string; level?: 2 | 3 | 4 }
+const { project: p, href, level = 3 } = Astro.props;
+const me = "Cristian Apostol";
+---
+<Card
+  href={href ?? p.links[0]?.href ?? `/projects/#${p.id}`}
+  title={p.title}
+  level={level}
+  meta={p.meta}
+  summary={p.summary}
+  authors={p.authors && p.authors.length > 1 ? p.authors : undefined}
+  me={me}
+  tags={p.tags}
+  links={p.links}
+  badge={p.status === "In progress" ? "In progress" : undefined}
+>
+  {p.image && <Image slot="figure" src={p.image} alt={p.imageAlt ?? ""} widths={[320, 640]} sizes="(min-width: 64rem) 22rem, 90vw" />}
+  {!p.image && p.media && <img slot="figure" src={p.media.src} width={p.media.width} height={p.media.height} alt={p.imageAlt ?? ""} loading="lazy" decoding="async" />}
+</Card>

@@ -14,7 +14,7 @@ const pubs = [{
 }];
 ---
 <Base title="Publications" description={`Publications and theses by ${site.name}: machine learning for detecting and preventing SQL injection attacks.`} breadcrumbs={[{ name: site.name, href: "/" }, { name: "Publications", href: "/publications/" }]}>
-  <Mast title="Publications" lede="Theses and papers, newest first." compact rule />
+  <Mast title="Publications" lede="Theses and papers, newest first." compact />
   <div class="ply-container">
     <PubList pubs={pubs} me={site.name} label="Publications" />
   </div>

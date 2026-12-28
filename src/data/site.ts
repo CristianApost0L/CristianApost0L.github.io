@@ -7,7 +7,7 @@ export const site = {
   name: "Cristian Apostol",
   /** Shown in search results under the title: one or two sentences, under 160 characters. */
   description:
-    "Cristian Apostol, Computer Science master's student at Sapienza University of Rome, working on machine learning and cybersecurity.",
+    "Cristian Apostol, Computer Science master's student at Sapienza University of Rome: reinforcement learning, deep learning, cybersecurity and cloud computing.",
   locale: "en_US",
   jobTitle: "Master's student in Computer Science",
   affiliation: "Sapienza University of Rome",

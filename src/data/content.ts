@@ -2,6 +2,7 @@
 import oscilloscope from "../assets/oscilloscope.png";
 import sqli from "../assets/sqli.png";
 import dunkzone from "../assets/dunkzone.jpg";
+import fingerprint from "../assets/fingerprint-matching.png";
 import type { ImageMetadata } from "astro";
 
 export const thesis = {
@@ -37,24 +38,91 @@ export interface Project {
   status: "Completed" | "In progress";
   tags: string[];
   links: { label: string; href: string }[];
+  /** Course or context, and year: the card's meta line. */
+  meta?: string[];
+  /** Everyone who worked on it, this site's owner included; a name may link to a profile. */
+  authors?: (string | { name: string; href?: string })[];
+  /** Shown on the home page. */
+  featured?: boolean;
+  /** A picture processed by Astro (still images in src/assets). */
   image?: ImageMetadata;
+  /** An animation served as is from public/ (animated WebP). */
+  media?: { src: string; width: number; height: number };
   imageAlt?: string;
 }
 
+const me = "Cristian Apostol";
+
 export const projects: Project[] = [
+  {
+    id: "latent-soccer",
+    title: "Latent Soccer: joint trajectory forecasting",
+    summary:
+      "A multi-agent model that forecasts 20 joint futures for 22 soccer players and the ball. On matches unseen in training it reduced whole-scene error by 7% compared with MoFlow (CVPR 2025) trained with the same data augmentation; its best future stays within 2.03 m on average over 4.8 s.",
+    status: "Completed",
+    tags: ["Deep learning", "Multi-agent forecasting", "PyTorch"],
+    meta: ["Advanced Machine Learning, Sapienza", "2026"],
+    authors: [me, "Amin Soykat"],
+    featured: true,
+    links: [{ label: "Code", href: "https://github.com/CristianApost0L/Latent-roles-soccer" }],
+    media: { src: "/media/latent-soccer-futures.webp", width: 800, height: 562 },
+    imageAlt: "Twenty predicted joint futures for 22 soccer players and the ball",
+  },
+  {
+    id: "split-horizon-ppo",
+    title: "Split-horizon PPO for 2v2 football",
+    summary:
+      "Do split reward horizons help PPO in 2v2 football? A controlled ablation with 5 seeds per arm found no evidence that they do: standard PPO won 63% of matches against a scripted opponent, the split version 41%.",
+    status: "Completed",
+    tags: ["Reinforcement learning", "Multi-agent RL", "PPO"],
+    meta: ["Reinforcement Learning, Sapienza", "2026"],
+    authors: [me, "Federico Gerardi"],
+    featured: true,
+    links: [],
+    media: { src: "/media/split-horizon-match.webp", width: 800, height: 234 },
+    imageAlt: "The same kick-off played by a team trained with one horizon and with split horizons",
+  },
+  {
+    id: "kubernetes-aws",
+    title: "Kubernetes autoscaling on AWS",
+    summary:
+      "A self-managed Kubernetes cluster on AWS EC2 running a containerized Flask application, scaled by the Horizontal Pod Autoscaler on CPU and memory. Load, stress, endurance and spike tests in JMeter measured how it reacts to CPU-heavy and memory-heavy traffic.",
+    status: "Completed",
+    tags: ["Cloud computing", "Kubernetes", "AWS", "Docker"],
+    meta: ["Cloud Computing, Sapienza", "2025"],
+    authors: [me, "Pietro Costanzi Fantini"],
+    featured: true,
+    links: [],
+    media: { src: "/media/kubernetes-hpa.svg", width: 800, height: 448 },
+    imageAlt: "JMeter load reaching a Kubernetes cluster on AWS EC2, where the Horizontal Pod Autoscaler adds Flask pods as CPU and memory rise",
+  },
+  {
+    id: "fingerprint-recognition",
+    title: "Fingerprint recognition system",
+    summary:
+      "A minutiae-based fingerprint recognition pipeline: image enhancement, ridge thinning, minutiae and singular-point extraction with false-minutiae removal, then matching for verification and open-set identification, with a desktop demo. Evaluated on the FVC 2002 databases.",
+    status: "Completed",
+    tags: ["Biometrics", "Computer vision", "Python"],
+    meta: ["Biometric Systems, Sapienza", "2025"],
+    authors: [me, "Pietro Costanzi Fantini", { name: "Nabster101", href: "https://github.com/Nabster101" }],
+    links: [],
+    image: fingerprint,
+    imageAlt: "Two fingerprints from FVC 2002 with their matched minutiae joined by lines",
+  },
   {
     id: "sqli-ml-defense",
     title: "SQLi ML defense",
     summary:
-      "A web application that is open to in-band SQL injection (tautologies, end-of-line comments, piggybacked queries), with a machine learning detector that reads each query and blocks injection attempts in real time.",
+      "A deliberately vulnerable web application paired with a machine learning classifier that flags malicious SQL queries, built for my bachelor's thesis on web application security.",
     status: "Completed",
-    tags: ["Machine learning", "SQL injection", "Security"],
+    tags: ["Web security", "Machine learning", "Flask"],
+    meta: ["Bachelor's thesis, Sapienza", "2024"],
     links: [
       { label: "Code", href: "https://github.com/CristianApost0L/SQLi-ML-defense" },
       { label: "Thesis", href: `/publications/${thesis.slug}/` },
     ],
     image: sqli,
-    imageAlt: "Screenshot of the SQLi ML defense application",
+    imageAlt: "Illustration of the SQLi ML defense project: a database, a server and a syringe",
   },
   {
     id: "dunkzone",
@@ -62,7 +130,8 @@ export const projects: Project[] = [
     summary:
       "An app for NBA fans: team and player statistics, articles and updates from journalists and team managers, a comment section, user profiles, and a store section that links to the official NBA shop.",
     status: "Completed",
-    tags: ["Ruby on Rails", "NBA API"],
+    tags: ["Ruby on Rails", "SQLite", "NBA API"],
+    meta: ["Web application", "2024"],
     links: [{ label: "Code", href: "https://github.com/dunkz0ne/website" }],
     image: dunkzone,
     imageAlt: "The DunkZone logo",
@@ -74,6 +143,7 @@ export const projects: Project[] = [
       "A guide to building an oscilloscope on an ATmega 2560 microcontroller, with the sampled signal plotted on the computer through gnuplot.",
     status: "Completed",
     tags: ["Embedded", "C", "ATmega 2560"],
+    meta: ["Embedded systems"],
     links: [{ label: "Code", href: "https://github.com/CristianApost0L/Oscilloscope-with-ATmega-2560" }],
     image: oscilloscope,
     imageAlt: "A waveform plotted by the ATmega 2560 oscilloscope",
@@ -110,7 +180,7 @@ export const stops = [
     lon: 12.5145,
     from: "2024",
     to: "now",
-    text: "Studying advanced topics in machine learning and cybersecurity.",
+    text: "Coursework and projects in advanced machine learning, reinforcement learning, biometric systems, cloud computing and cybersecurity.",
   },
   {
     title: "Bachelor's degree in Engineering in Computer Science",
@@ -136,9 +206,15 @@ export const stops = [
   },
 ];
 
+/** Research and engineering areas, shown on the home page and the CV. */
+export const areas = ["Reinforcement learning", "Deep learning", "Multi-agent systems", "Cybersecurity", "Biometrics", "Cloud computing"];
+
 export const skills = [
-  { name: "Languages", items: ["C", "C++", "Java", "Python", "SQL", "JavaScript", "Ruby"] },
-  { name: "Areas", items: ["Machine learning", "Deep learning", "Cybersecurity", "Algorithms", "Cryptography"] },
+  { name: "Areas", items: areas },
+  { name: "Languages", items: ["C", "C++", "Python", "Java", "SQL", "Ruby"] },
+  { name: "Machine learning", items: ["PyTorch", "TensorFlow / Keras", "scikit-learn", "NumPy", "Pandas"] },
+  { name: "Backend and data", items: ["Ruby on Rails", "Flask", "PostgreSQL", "MySQL"] },
+  { name: "DevOps and cloud", items: ["Linux", "Bash", "Docker", "Kubernetes", "AWS", "Git", "GitHub Actions"] },
 ];
 
 export const spoken = [

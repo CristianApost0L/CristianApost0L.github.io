@@ -1,0 +1,33 @@
+/* Site overrides on top of Polytope. Loaded after polytope.css, so a token restated here wins.
+   Polytope's type scale is sized for a docs site; a personal page reads better a step smaller. */
+@layer ply.reset, ply.base, ply.layout, ply.components, ply.utilities;
+
+:root {
+  --ply-size-body: 1rem;
+  --ply-size-lg: 1.125rem;
+  --ply-size-xl: 1.375rem;
+  --ply-size-2xl: 1.75rem;
+  --ply-size-3xl: 2.25rem;
+  --ply-size-4xl: 2.75rem;
+  --ply-size-display: clamp(2.25rem, 1.3rem + 2.6vw, 3.75rem);
+}
+
+/* Page masts: smaller titles, and less air under them. */
+.ply-mast--compact .ply-mast__title { --ply-size-display: clamp(2rem, 1.2rem + 2.2vw, 3rem); }
+.ply-mast { padding-block: var(--ply-space-6) var(--ply-space-6); }
+
+/* Project pictures: logos, plots and illustrations are shown whole on the panel, not cropped,
+   and the complex the card draws as a fallback stays hidden behind a picture with transparency. */
+.ply-card__panel:has(img, video) .ply-card__fallback { display: none; }
+.ply-card__panel :is(img, video) { object-fit: contain; padding: var(--ply-space-3); }
+.ply-card__panel.is-photo :is(img, video) { object-fit: cover; padding: 0; }
+
+/* CV globe: Polytope leaves 40% of the screen after the last entry so the globe can turn to it.
+   With four entries that reads as a hole above Skills; a smaller tail still reaches the last one. */
+.ply-atlas__list { padding-block-end: 15svh; }
+
+/* A compact footer: one band, not a quarter of the screen. */
+.ply-site-footer { margin-top: var(--ply-space-8); }
+.ply-site-footer__inner { padding-block: var(--ply-space-4) var(--ply-space-3); gap: var(--ply-space-3) var(--ply-space-6); align-items: center; }
+.ply-site-footer__name { font-size: var(--ply-size-lg); }
+.ply-site-footer__colophon { padding-block: var(--ply-space-3); font-size: var(--ply-size-xs); }

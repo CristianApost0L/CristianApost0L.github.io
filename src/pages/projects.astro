@@ -1,50 +1,46 @@
 ---
-import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
-import { Mast, Card, CardGrid } from "@dario-loi/polytope/astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { Mast, CardGrid } from "@dario-loi/polytope/astro";
 import { site } from "../data/site";
 import { projects } from "../data/content";
 
-const groups = [
-  { status: "Completed", heading: "Completed" },
-  { status: "In progress", heading: "In progress" },
-] as const;
+// One grid, finished work first; a project in progress carries its own badge.
+const ordered = [...projects.filter((p) => p.status === "Completed"), ...projects.filter((p) => p.status !== "Completed")];
 const schema = {
   "@type": "ItemList",
   name: `Projects by ${site.name}`,
   itemListElement: projects.map((p, i) => ({
     "@type": "ListItem",
     position: i + 1,
-    item: { "@type": "SoftwareSourceCode", name: p.title, description: p.summary, codeRepository: p.links.find((l) => l.label === "Code")?.href },
+    item: {
+      "@type": "CreativeWork",
+      name: p.title,
+      description: p.summary,
+      url: p.links.find((l) => l.label === "Code")?.href,
+      creator: (p.authors ?? [site.name]).map((a) => (typeof a === "string" ? { "@type": "Person", name: a } : { "@type": "Person", name: a.name, url: a.href })),
+      keywords: p.tags.join(", "),
+    },
   })),
 };
 ---
-<Base title="Projects" description={`Software projects by ${site.name}: SQL injection detection with machine learning, an NBA statistics app, an ATmega 2560 oscilloscope, and a Hex AI.`} schema={schema} breadcrumbs={[{ name: site.name, href: "/" }, { name: "Projects", href: "/projects/" }]}>
-  <Mast title="Projects" lede="Things I have built, with their code." compact rule />
+<Base title="Projects" description={`Projects by ${site.name}: multi-agent trajectory forecasting, reinforcement learning, Kubernetes autoscaling on AWS, fingerprint recognition and web security.`} schema={schema} breadcrumbs={[{ name: site.name, href: "/" }, { name: "Projects", href: "/projects/" }]}>
+  <Mast title="Projects" lede="Things I have built and measured, newest first." compact rule />
   <div class="ply-container">
-    {groups.map((g) => {
-      const list = projects.filter((p) => p.status === g.status);
-      return list.length > 0 && (
-        <section class="pj-group" aria-labelledby={`pj-${g.status.replace(" ", "-").toLowerCase()}`}>
-          <h2 id={`pj-${g.status.replace(" ", "-").toLowerCase()}`} class="pj-h">{g.heading}</h2>
-          <CardGrid>
-            {list.map((p) => (
-              <div id={p.id} class="pj-item">
-                <Card href={p.links[0]?.href ?? `#${p.id}`} title={p.title} level={3} summary={p.summary} tags={p.tags} links={p.links} badge={p.status === "In progress" ? "In progress" : undefined}>
-                  {p.image && <Image slot="figure" src={p.image} alt={p.imageAlt ?? ""} widths={[320, 640]} sizes="(min-width: 64rem) 20rem, 90vw" />}
-                </Card>
-              </div>
-            ))}
-          </CardGrid>
-        </section>
-      );
-    })}
-    <p class="pj-more ply-muted">More on <a href={site.github}>GitHub</a>.</p>
+    <section class="pj-group" aria-label="All projects">
+      <CardGrid>
+        {ordered.map((p) => (
+          <div id={p.id} class="pj-item">
+            <ProjectCard project={p} href={p.links[0]?.href ?? `#${p.id}`} />
+          </div>
+        ))}
+      </CardGrid>
+    </section>
+    <p class="pj-more ply-muted">Some course projects live in private repositories; I am happy to walk through them. More on <a href={site.github}>GitHub</a>.</p>
   </div>
 </Base>
 <style>
   .pj-item { display: grid; scroll-margin-top: var(--ply-space-8); }
-  .pj-group + .pj-group { margin-top: var(--ply-space-8); }
-  .pj-h { margin-bottom: var(--ply-space-5); }
+  .pj-group { margin-top: var(--ply-space-6); }
   .pj-more { margin-top: var(--ply-space-7); }
 </style>
