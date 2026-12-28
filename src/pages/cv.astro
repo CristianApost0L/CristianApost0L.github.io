@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { Atlas, AtlasStop, MastTitle, Button, Icon } from "@dario-loi/polytope/astro";
 import { site } from "../data/site";
-import { stops, skills, spoken } from "../data/content";
+import { stops, skills, spoken, awards } from "../data/content";
 ---
 <Base title="CV" description={`Curriculum vitae of ${site.name}: education at Sapienza University of Rome, master's thesis research at INSI, Northeastern University, Boston, work experience, skills and languages.`} person breadcrumbs={[{ name: site.name, href: "/" }, { name: "CV", href: "/cv/" }]}>
   <div class="ply-container cv-atlas">
@@ -23,6 +23,12 @@ import { stops, skills, spoken } from "../data/content";
     </Atlas>
   </div>
   <div class="ply-container cv-rest">
+    <section aria-labelledby="cv-honors">
+      <h2 id="cv-honors">Honors and awards</h2>
+      <ul class="ply-ledger">
+        {awards.map((a) => <li><span class="ply-ledger__text"><a href={a.href}><b>{a.title}</b></a>. {a.org}. {a.text}</span><span class="ply-ledger__when">{a.year}</span></li>)}
+      </ul>
+    </section>
     <section aria-labelledby="cv-skills">
       <h2 id="cv-skills">Skills</h2>
       <dl class="ply-wall">

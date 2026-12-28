@@ -6,7 +6,7 @@ import ValueIteration from "../components/ValueIteration.astro";
 import { Mast, Button, Icon, PubList, CardGrid } from "@dario-loi/polytope/astro";
 import { SLIP } from "../lib/gridworld";
 import { site } from "../data/site";
-import { thesis, projects, areas } from "../data/content";
+import { thesis, projects, areas, awards } from "../data/content";
 
 const pubs = [{
   year: 2024,
@@ -37,15 +37,31 @@ const featured = projects.filter((p) => p.featured);
       <div class="ply-prose">
         <h2 id="about">About</h2>
         <p>I hold a Bachelor's degree in Engineering in Computer Science and am completing a Master's degree in Computer Science at Sapienza University of Rome. From September to December 2026 I worked on my master's thesis as a visiting student at the Institute for Intelligent Networked Systems (INSI) of Northeastern University in Boston.</p>
-        <p>My projects span reinforcement learning, deep learning for multi-agent forecasting, biometric recognition, cloud orchestration and web security. I like work that ends in a measured result: a controlled ablation, a held-out benchmark, a load test. I write mostly Python, C and C++, Java and SQL.</p>
+        <p>My projects span reinforcement learning, deep learning for multi-agent forecasting, biometric recognition, cloud orchestration and web security. I like work that ends in a measured result: a controlled ablation, a held-out benchmark, a load test, and in 2025 a first place in a Kaggle competition. I write mostly Python, C and C++, Java and SQL.</p>
         <ul class="ply-chips hp-areas" aria-label="Areas">{areas.map((a) => <li>{a}</li>)}</ul>
       </div>
       <Image class="hp-photo" src={site.profile} alt={`Portrait of ${site.name}`} widths={[240, 480]} sizes="(min-width: 48rem) 14rem, 60vw" loading="eager" />
     </section>
 
+    <section class="hp-section" aria-labelledby="honors">
+      <h2 id="honors" class="hp-h">Honors</h2>
+      <ul class="hp-awards">
+        {awards.map((a) => (
+          <li class="hp-award">
+            <span class="hp-award__year">{a.year}</span>
+            <div>
+              <h3 class="hp-award__title"><a href={a.href}>{a.title}</a></h3>
+              <p class="hp-award__org">{a.org}</p>
+              <p>{a.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
     <section class="hp-section" aria-labelledby="projects">
       <h2 id="projects" class="hp-h">Selected projects</h2>
-      <CardGrid>
+      <CardGrid class="hp-cards">
         {featured.map((p) => <ProjectCard project={p} />)}
       </CardGrid>
       <p class="hp-more"><a href="/projects/">All projects</a></p>
@@ -65,4 +81,12 @@ const featured = projects.filter((p) => p.featured);
   .hp-section { margin-top: var(--ply-space-8); }
   .hp-h { margin-bottom: var(--ply-space-5); }
   .hp-more { margin-top: var(--ply-space-5); }
+  /* Four featured projects: two by two rather than three and a straggler. */
+  @media (min-width: 48rem) { :global(.ply-cards.hp-cards) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .hp-awards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ply-space-5); }
+  .hp-award { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: var(--ply-space-4); align-items: baseline; padding: var(--ply-space-5); border: var(--ply-border-rule) solid var(--ply-color-rule-strong); border-left: 6px solid var(--ply-color-accent); max-width: 52rem; }
+  .hp-award__year { font-weight: 700; font-size: var(--ply-size-xl); }
+  .hp-award__title { font-size: var(--ply-size-xl); margin: 0; }
+  .hp-award__org { margin: var(--ply-space-1) 0 var(--ply-space-2); color: var(--ply-color-text-muted); font-size: var(--ply-size-sm); }
+  .hp-award p { margin-block-end: 0; }
 </style>

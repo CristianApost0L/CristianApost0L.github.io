@@ -11,7 +11,7 @@ export const site = {
   locale: "en_US",
   jobTitle: "Master's student in Computer Science",
   affiliation: "Sapienza University of Rome",
-  email: "cri07.apo@gmail.com",
+  email: "a.cristian090702@gmail.com",
   github: "https://github.com/CristianApost0L",
   linkedin: "https://www.linkedin.com/in/cristian-apostol-589423383/",
   orcid: "https://orcid.org/0009-0005-6008-8846",

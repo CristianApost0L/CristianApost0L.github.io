@@ -83,6 +83,19 @@ export const projects: Project[] = [
     imageAlt: "The same kick-off played by a team trained with one horizon and with split horizons",
   },
   {
+    id: "checknets",
+    title: "CheckNets: few-shot backdoor detection and repair",
+    summary:
+      "A framework for finding and removing backdoors in deep neural networks from only a few trusted samples. A variational autoencoder, meta-trained across many tasks to learn what healthy latent representations look like, is specialized to the suspect model: inputs it reconstructs poorly reveal the backdoor, which latent purification then neutralizes at inference time or fine-tuning removes for good.",
+    status: "Completed",
+    tags: ["AI security", "Backdoor attacks", "Meta-learning", "VAE"],
+    meta: ["Data and Network Security, Sapienza", "2025"],
+    featured: true,
+    links: [],
+    media: { src: "/media/checknets.svg", width: 800, height: 448 },
+    imageAlt: "A VAE meta-trained on many tasks flags latent vectors it reconstructs poorly, and the suspect model is repaired by latent purification or fine-tuning",
+  },
+  {
     id: "kubernetes-aws",
     title: "Kubernetes autoscaling on AWS",
     summary:
@@ -172,6 +185,17 @@ export const stops = [
     text: "Research period abroad for my master's thesis in Computer Science at INSI, Northeastern University's institute for AI-driven wireless networks, as a visiting student from Sapienza University of Rome.",
   },
   {
+    title: "Administrative assistant, International Student Office",
+    org: "Sapienza University of Rome",
+    kind: "Work",
+    place: "Rome, Italy",
+    lat: 41.9028,
+    lon: 12.5145,
+    from: "2025-06",
+    to: "2026-12",
+    text: "Selected as an administrative assistant for Sapienza's International Student Office.",
+  },
+  {
     title: "Master's degree in Computer Science",
     org: "Sapienza University of Rome",
     kind: "Education",
@@ -203,6 +227,17 @@ export const stops = [
     from: "2018",
     to: "2020",
     text: "Developed and maintained the school's web platform for student tutoring requests: database, debugging, and a redesign of the interface. Tutored students in several subjects and helped organize open days.",
+  },
+];
+
+/** Honors and awards, shown on the home page and the CV. */
+export const awards = [
+  {
+    title: "1st place, FDS Pokémon Battles Prediction 2025",
+    org: "Kaggle competition, Foundations of Data Science, Sapienza",
+    year: "2025",
+    text: "Ranked first in the course's Kaggle competition, using data science and machine learning techniques to predict the winner of Pokémon battles.",
+    href: "https://www.kaggle.com/competitions/fds-pokemon-battles-prediction-2025",
   },
 ];
 
