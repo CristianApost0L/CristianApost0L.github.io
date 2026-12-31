@@ -19,7 +19,7 @@ const pubs = [{
 const featured = projects.filter((p) => p.featured);
 ---
 <Base person type="profile">
-  <Mast class="hp-mast" title="Hi, I'm Cristian" lede="Computer Science master's student at Sapienza University of Rome. I build and evaluate machine learning systems, from multi-agent forecasting and reinforcement learning to biometrics, security and cloud systems.">
+  <Mast class="hp-mast" title="Hi, I'm Cristian Apostol" lede="Computer Science master's student at Sapienza University of Rome. I build and evaluate machine learning systems, from multi-agent forecasting and reinforcement learning to biometrics, security and cloud systems.">
     <div slot="after" class="ply-cluster" style="margin-top: var(--ply-space-5)">
       <Button href="/projects/">Projects</Button>
       <Button href="/cv/" variant="secondary">CV</Button>
@@ -28,7 +28,7 @@ const featured = projects.filter((p) => p.featured);
     </div>
     <figure class="ply-exhibit" slot="exhibit">
       <ValueIteration gamma={0.95} />
-      <figcaption><b>Value iteration.</b> Each cell glows with the reward the agent expects from there; the arrows are the greedy policy and the red line its route to the goal. Moves slip sideways {Math.round(SLIP * 100)}% of the time and the red cells end the episode. Lower γ and the impatient agent gambles on the corridor along them; raise it and it walks the long way round.</figcaption>
+      <figcaption><b>Value iteration.</b> Each cell glows with its expected value, while arrows show the best action and the red line marks the route to the goal. Actions slip sideways {Math.round(SLIP * 100)}% of the time, and red cells end the episode. A lower γ favors quick rewards and gambles along the hazard corridor; a higher γ takes the longer, safer way around.</figcaption>
     </figure>
   </Mast>
   <hr class="ply-rule" />

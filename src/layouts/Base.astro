@@ -6,6 +6,7 @@ import "../styles/site.css";
 import { Seo, TopBar, ThemeToggle, SiteFooter, BackToTop } from "@dario-loi/polytope/astro";
 import type { Citation, SeoImage } from "@dario-loi/polytope/astro/Seo.astro";
 import { site, nav } from "../data/site";
+import { areas, awards } from "../data/content";
 
 interface Props {
   /** The page's name; the tab shows "{title} | Cristian Apostol". */
@@ -28,6 +29,18 @@ const headTitle = title ? `${title} | ${site.name}` : `${site.name} | Computer S
 const path = Astro.url.pathname.replace(/\/?$/, "/");
 const links = nav.map((l) => ({ ...l, current: l.href === "/" ? path === "/" : path.startsWith(l.href) }));
 const year = new Date().getFullYear();
+// Fields Polytope's Person record leaves out. Sharing its @id, this record merges into it, and
+// the extra facts (studies, fields, award) tell this Cristian Apostol apart from namesakes.
+const personDetails = person && {
+  "@type": "Person",
+  "@id": new URL("/#person", Astro.site).href,
+  description: site.description,
+  email: `mailto:${site.email}`,
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Sapienza University of Rome", url: "https://www.uniroma1.it/" },
+  knowsAbout: [...areas, "Machine learning", "PyTorch", "Kubernetes"],
+  award: awards.map((a) => a.title),
+};
+const records = [...[schema ?? []].flat(), ...(personDetails ? [personDetails] : [])];
 ---
 <!doctype html>
 <html lang="en">
@@ -45,7 +58,7 @@ const year = new Date().getFullYear();
       noindex={noindex}
       citation={citation}
       breadcrumbs={breadcrumbs}
-      schema={schema}
+      schema={records.length ? records : undefined}
       sitemap="/sitemap-index.xml"
       icons={{ svg: "/favicon.svg" }}
       person={person ? {
