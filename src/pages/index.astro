@@ -4,7 +4,7 @@ import Base from "../layouts/Base.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import ValueIteration from "../components/ValueIteration.astro";
 import { Mast, Button, Icon, PubList, CardGrid } from "@dario-loi/polytope/astro";
-import { SLIP } from "../lib/gridworld";
+import { SLIP, SMALL } from "../lib/gridworld";
 import { site } from "../data/site";
 import { thesis, projects, areas, awards } from "../data/content";
 
@@ -28,7 +28,7 @@ const featured = projects.filter((p) => p.featured);
     </div>
     <figure class="ply-exhibit" slot="exhibit">
       <ValueIteration gamma={0.95} />
-      <figcaption><b>Value iteration.</b> Each cell glows with its expected value, while arrows show the best action and the red line marks the route to the goal. Actions slip sideways {Math.round(SLIP * 100)}% of the time, and red cells end the episode. A lower γ favors quick rewards and gambles along the hazard corridor; a higher γ takes the longer, safer way around.</figcaption>
+      <figcaption><b>Value iteration.</b> Each cell glows with its expected value, while arrows show the best action and the red line marks the route to a goal. Actions slip sideways {Math.round(SLIP * 100)}% of the time, and red cells end the episode. A lower γ favors quick rewards: the small +{SMALL} nearby, or the corridor along the hazards; a higher γ takes the longer, safer way to the +1. <i>New maze</i> draws a random layout.</figcaption>
     </figure>
   </Mast>
   <hr class="ply-rule" />
